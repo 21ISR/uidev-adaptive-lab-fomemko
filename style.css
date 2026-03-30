@@ -11,6 +11,7 @@ html {
     -webkit-text-size-adjust: none;
     text-size-adjust: none;
     font-family: sans-serif;
+    font-size: 62.5%;
 }
 
 body,
@@ -32,8 +33,13 @@ ol[role="list"] {
 }
 
 body {
+    font-size: 1.6rem;
     min-height: 100vh;
     line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
 }
 
 h1,
@@ -82,17 +88,24 @@ textarea:not([rows]) {
 
 .content {
     background: #020024;
-    background: linear-gradient(
-        222deg,
-        rgba(2, 0, 36, 1) 0%,
-        rgba(9, 9, 121, 1) 35%,
-        rgba(0, 212, 255, 1) 100%
-    );
+    background: linear-gradient(222deg,
+            rgba(2, 0, 36, 1) 0%,
+            rgba(9, 9, 121, 1) 35%,
+            rgba(0, 212, 255, 1) 100%);
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    margin: 0 auto;
     color: white;
+    min-height: 100dvh;
+    max-width: 1440px;
+    width: 100%;
+}
+
+.container {
+    padding: 0 2rem;
+    width: 100%;
 }
 
 .sizes {
@@ -104,4 +117,40 @@ textarea:not([rows]) {
     padding: 1rem 2rem;
     border-radius: 1rem;
     background-color: black;
+}
+
+@media screen and (max-width: 1440px) {
+
+    .content {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    html {
+        font-size: 56.25%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    html {
+        font-size: 50%;
+    }
+
+    .content {
+        max-width: 480px;
+        min-height: 100dvh;
+    }
+}
+
+@media screen and (max-width:480px) {
+    html {
+        font-size: 43.75%;
+    }
+
+    .content {
+        margin: 0 2rem;
+        min-width: 80dvw;
+        min-height: 100dvh;
+    }
 }
